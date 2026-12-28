@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>ClickSynaps</title>
 <meta name="description" content="We help businesses work with AI, and keep what's theirs.">
+<link rel="preload" as="image" href="assets/bg_synapse.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
   :root {
@@ -40,7 +42,9 @@
     background: url("assets/bg_synapse.jpg") 70% 50% / cover no-repeat;
     opacity: 0;
     animation: bgIn 2.4s ease-out 0.2s forwards, drift 48s ease-in-out 2.6s infinite alternate;
+    transform: scale(1.04);
     transform-origin: 72% 50%;
+    will-change: transform, opacity;
   }
   .bg-veil {
     background:
@@ -50,7 +54,7 @@
   #sparks { pointer-events: none; }
   @keyframes bgIn { to { opacity: 1; } }
   @keyframes drift {
-    from { transform: scale(1.04) translate(0, 0); }
+    from { transform: scale(1.04); }
     to   { transform: scale(1.12) translate(-1.5%, 1%); }
   }
 
